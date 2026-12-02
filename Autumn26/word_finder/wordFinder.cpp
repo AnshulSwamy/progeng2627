@@ -25,7 +25,7 @@ int wordSearch(const std::string& word,const std::string& line, std::string&sol)
             tru++;
         }
         else{
-            tru = 0;
+            tru = (line[i] == word[0]) ? 1 : 0;
         }
         if (tru == len){
             for (int j = len; j > 0; j--, i--){
