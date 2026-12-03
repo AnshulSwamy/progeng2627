@@ -18,7 +18,30 @@ void colMerge(std::string& col, std::vector<std::string>& sol, int n){
 
 int wordSearch(const std::string& word,const std::string& line, std::string&sol){
     int len = word.size();
-    int tru = 0;
+    int row_len = line.size();
+    bool match = true;
+    int i, j;
+    for (i = 0; i <= (row_len - len); i++){
+	    if (line[i] != word[0]){
+		    match = false;
+	    }
+	    if (line[i] == word[0]){
+		    for (j = 0; j < word.size(); j++){	
+		    	if (line[i+j] != word[j]){
+				match = false;
+		    	}
+		    }
+		    if (match == true){
+			for (int k = 0; k < len; k++){
+				sol[i + k] = word[k];
+			}
+			return 1;
+		    }
+	    }
+	    match = true;
+    }
+    return 0;
+    /*int tru = 0;
     int i;
     for (i = 0; i < line.size(); i++){
         if (line[i] == word[tru]){
@@ -34,7 +57,7 @@ int wordSearch(const std::string& word,const std::string& line, std::string&sol)
             return 1;
         }
     }
-    return 0;
+    return 0;*/
 }
 
 void removeWord(std::string word, std::vector<std::string>& not_found){
